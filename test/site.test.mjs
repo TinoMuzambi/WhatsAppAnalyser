@@ -123,3 +123,19 @@ describe("not found page and search files", () => {
     assert.doesNotMatch(await read("index.html"), /noindex/);
   });
 });
+
+describe("phone layout", () => {
+  it("links from the results straight to the offer", async () => {
+    const html = await read("index.html");
+    const results = html.slice(html.indexOf('id="results"'), html.indexOf('id="keepsake"'));
+    assert.equal(results.match(/<a class="keepsake-link" href="#keepsake"><strong>Make this a keepsake<\/strong>/g)?.length, 2);
+    assert.ok(results.indexOf("keepsake-link") < results.indexOf('class="detail-grid"'), "one sits before the long lists");
+  });
+  it("keeps sample, footer and terms targets at least 44px and compacts the statistics", async () => {
+    const css = await read("static/css/style.css");
+    assert.match(css, /\.text-button\{min-height:2\.75rem/);
+    assert.match(css, /footer nav a\{display:inline-flex;align-items:center;min-height:2\.75rem\}/);
+    assert.match(css, /\.small-copy a,[^{]*\{padding-block:\.9rem\}/);
+    assert.match(css, /@media\(max-width:560px\)\{[\s\S]*\.stat-grid\{grid-template-columns:repeat\(3,1fr\)\}/);
+  });
+});

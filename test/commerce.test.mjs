@@ -10,7 +10,8 @@ const NAMES = ["window", "document", "location", "history", "localStorage", "fet
 
 class Element extends EventTarget {
   hidden = false; disabled = false; open = false; value = ""; textContent = "";
-  classList = { toggle() {} };
+  classes = new Set();
+  classList = { toggle: (name, on) => { if (on) this.classes.add(name); else this.classes.delete(name); } };
   calls = [];
   querySelector() { return { href: "https://legacy.example/#restore-purchase" }; }
   scrollIntoView() { this.calls.push("scroll"); }
@@ -64,6 +65,7 @@ describe("tab that returns from payment", () => {
     assert.ok(tab.stored.has(UNLOCK_KEY));
     assert.match(tab.stored.get(UNLOCK_KEY), /^\d+$/);
     assert.deepEqual(tab.replaced, ["/"]);
+    assert.ok(tab.$("#results").classes.has("unlocked"), "the results link stops quoting a price");
     tab.$("#success-load").click();
     assert.deepEqual(tab.$("#file-input").calls, ["click"]);
     tab.$("#success-restore").click();

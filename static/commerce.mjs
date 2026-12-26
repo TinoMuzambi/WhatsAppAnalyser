@@ -15,7 +15,7 @@ export function initCommerce(getAnalysis) {
   let unlocked = false;
   let busy = false;
   const say = (text, error = false) => { message.textContent = text; message.classList.toggle("purchase-error", error); };
-  const buttons = () => { purchaseButton.disabled = busy || !available || unlocked; purchaseButton.textContent = unlocked ? "Pack purchased" : "Get both designs for R79"; reportButton.disabled = busy || !unlocked; };
+  const buttons = () => { purchaseButton.disabled = busy || !available || unlocked; purchaseButton.textContent = unlocked ? "Pack purchased" : "Get both designs for R79"; reportButton.disabled = busy || !unlocked; document.querySelector("#results").classList.toggle("unlocked", unlocked); };
   const request = async (action, body) => {
     let response;
     try {

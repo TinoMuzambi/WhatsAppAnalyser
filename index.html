@@ -97,6 +97,7 @@
         </div>
 
         <div class="stat-grid" id="stat-grid"></div>
+        <a class="keepsake-link" href="#keepsake"><strong>Make this a keepsake</strong><span class="offer-note">Two print designs, R79 once off</span><span class="unlocked-note">Unlocked: choose your design</span></a>
         <div class="free-exports" aria-label="Free exports">
           <p>Your data is yours. Export it free.</p>
           <button class="text-button" id="export-json" type="button">Analysis JSON</button>
@@ -129,6 +130,7 @@
             <div class="hour-list" id="hour-list"></div>
           </article>
         </div>
+        <a class="keepsake-link" href="#keepsake"><strong>Make this a keepsake</strong><span class="offer-note">Two print designs, R79 once off</span><span class="unlocked-note">Unlocked: choose your design</span></a>
       </section>
 
       <section class="keepsake" id="keepsake" aria-labelledby="keepsake-title">
@@ -137,6 +139,8 @@
             <h2 id="keepsake-title">Make something<br>worth keeping.</h2>
             <p>Give the shape of your conversation a place on paper. Two original designs turn your statistics into a personal, two-page keepsake.</p>
             <p class="pack-price">R79 <span>once off · both designs · personal use</span></p>
+          </div>
+          <div>
             <ul class="pack-features">
               <li>Correspondence and After hours print designs</li>
               <li>Your title, dedication, contributors and conversation rhythm</li>
@@ -146,7 +150,7 @@
             <p class="small-copy">The purchase is for the original report designs. Chat analysis and your data exports stay free. No chat messages appear in the keepsake.</p>
           </div>
         </div>
-        <div class="previews" aria-labelledby="previews-title">
+        <div class="previews" role="group" aria-labelledby="previews-title">
           <h3 id="previews-title">See both designs, both pages</h3>
           <p class="small-copy">Preview with fictional sample data (Alex and Sam). Tap a page to view it full size.</p>
           <figure class="preview-design">
@@ -182,7 +186,7 @@
             <label for="report-dedication">A short dedication <span>(optional)</span></label>
             <textarea id="report-dedication" rows="2" maxlength="240" placeholder="For all the little things we say."></textarea>
             <label for="report-theme">Design</label>
-            <select id="report-theme"><option value="correspondence">Correspondence : postal blue</option><option value="after-hours">After hours : soft violet</option></select>
+            <select id="report-theme"><option value="correspondence">Correspondence: postal blue</option><option value="after-hours">After hours: soft violet</option></select>
             <button class="primary-button" id="report-button" type="submit" disabled>Download keepsake</button>
             <p class="small-copy">After purchase, analyse a chat above and download your design. Keep the downloaded file; it works offline.</p>
           </form>
