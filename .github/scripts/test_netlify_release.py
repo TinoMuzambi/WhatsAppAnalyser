@@ -1,6 +1,9 @@
 import importlib.util
+import json
+from email.message import Message
 from pathlib import Path
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location("release", Path(__file__).with_name("netlify-release.py"))
 release = importlib.util.module_from_spec(spec)
@@ -82,6 +85,61 @@ class ReleaseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.publish()
         self.assertEqual(self.checks, [ORIGIN])
+
+
+class HostedPageAssetTest(unittest.TestCase):
+    def check_page(self, extra_script):
+        base = release.CONFIG["defaultOrigin"]
+        html = (
+            f'<link rel="canonical" href="{release.CONFIG["brand"]}/">'
+            f'<meta property="og:url" content="{release.CONFIG["brand"]}/">'
+            '<script type="module" src="/static/app.mjs"></script>'
+            f'{extra_script}<a href="{release.CONFIG["legacy"]}">{release.CONFIG["recoveryText"]}</a>'
+        ).encode()
+        requested = []
+
+        def respond(method, url, token=None, body=None, origin=None):
+            path = url[len(base):]
+            requested.append(path)
+            headers = Message()
+            headers["Cache-Control"] = "private, no-store"
+            headers["Content-Type"] = "application/javascript" if path.startswith("/static/") else "application/json"
+            if path == "/":
+                return 200, headers, html
+            if path in release.CONFIG["privatePaths"]:
+                return 404, headers, b""
+            if path == release.CONFIG["healthPath"]:
+                return 200, headers, json.dumps({"available": True, "unlocked": False, "testMode": False, "amount": 7900}).encode()
+            if path.startswith("/api/commerce"):
+                if path.endswith("template"):
+                    return 401, headers, b""
+                if path.endswith("verify") or origin == "https://foreign.example":
+                    return 403, headers, b""
+                return 400, headers, b""
+            return 200, headers, b""
+
+        with mock.patch.object(release, "response", respond):
+            release.hosted_checks(base)
+        return requested
+
+    def test_platform_badge_script_is_tolerated_and_not_fetched(self):
+        requested = self.check_page('<script src="/.netlify/scripts/hud?variant=public" async></script>')
+        self.assertIn("/static/app.mjs", requested)
+        self.assertFalse(any("hud" in path for path in requested))
+
+    def test_nothing_broader_than_that_one_script_is_allowed(self):
+        origin = release.CONFIG["defaultOrigin"]
+        for src in [
+            "/.netlify/scripts/hud", "/.netlify/scripts/hud?variant=private",
+            "/.netlify/scripts/hud?variant=public&x=1", "/.netlify/scripts/hud?variant=public#x",
+            "/.netlify/scripts/hud;x?variant=public", "/.netlify/scripts/hud2?variant=public",
+            "/.netlify/scripts/other?variant=public", "/.netlify/scripts/hud/x?variant=public",
+            "https://foreign.example/.netlify/scripts/hud?variant=public",
+            "//foreign.example/.netlify/scripts/hud?variant=public",
+            origin.replace("https:", "http:") + "/.netlify/scripts/hud?variant=public",
+        ]:
+            with self.subTest(src=src), self.assertRaisesRegex(ValueError, "Unexpected browser asset"):
+                self.check_page(f'<script src="{src}"></script>')
 
 
 if __name__ == "__main__":

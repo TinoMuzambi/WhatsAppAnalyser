@@ -8,40 +8,54 @@
     <link rel="canonical" href="https://chatfold.tinotech.co.za/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Chatfold">
-    <meta property="og:title" content="Find the shape of your chat — Chatfold">
+    <meta property="og:title" content="Find the shape of your chat | Chatfold">
     <meta property="og:description" content="Private WhatsApp chat analysis. Free data exports and two original keepsake designs for R79 once off. Your conversation stays on your device.">
     <meta property="og:url" content="https://chatfold.tinotech.co.za/">
     <meta property="og:image" content="https://chatfold.tinotech.co.za/static/chatfold-social.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Chatfold: private chat analysis and printable keepsakes, illustrated with fictional conversation statistics.">
+    <meta property="og:image:alt" content="Chatfold: find the shape of your chat. Free analysis, R79 keepsake. By tinotech.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Find the shape of your chat — Chatfold">
+    <meta name="twitter:title" content="Find the shape of your chat | Chatfold">
     <meta name="twitter:description" content="Private chat analysis, free exports, and original keepsakes. Your conversation stays on your device.">
     <meta name="twitter:image" content="https://chatfold.tinotech.co.za/static/chatfold-social.png">
     <link rel="stylesheet" href="/static/css/style.css">
-    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <title>Chatfold — private WhatsApp chat analysis</title>
+    <title>Chatfold: private WhatsApp chat analysis</title>
   </head>
   <body>
     <header class="masthead">
       <a class="wordmark" href="/" aria-label="Chatfold home">
-        <span aria-hidden="true">CF</span>
+        <img src="/icon.svg" width="36" height="36" alt="">
         Chatfold
       </a>
       <p><span class="status-dot" aria-hidden="true"></span> Local-only analysis</p>
     </header>
 
     <main>
+      <section class="success-panel" id="success-panel" aria-labelledby="success-title" tabindex="-1" hidden>
+        <p class="section-number">Payment received</p>
+        <h2 id="success-title">Your keepsake pack is unlocked.</h2>
+        <p>You unlocked both printable designs, Correspondence and After hours, in this browser.</p>
+        <p class="success-reference">Payment reference <strong id="success-reference"></strong></p>
+        <p class="success-next">Go back to your Chatfold tab, or open your chat file again here to make your keepsake.</p>
+        <button class="primary-button" id="success-load" type="button">Open my chat file here</button>
+        <h3>Need it again later?</h3>
+        <p>Keep that reference. On another browser, or after clearing cookies, enter it with your receipt email under <a href="#restore-purchase" id="success-restore">Restore your purchase</a>.</p>
+        <p class="support-line">Questions? Email <a href="mailto:info@tinotech.co.za">info@tinotech.co.za</a> or <a href="https://tinotech.zohobookings.com/5018431000000047005/#/5018431000000047005" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
+      </section>
+
       <section class="hero" aria-labelledby="page-title">
         <p class="kicker">Conversation intelligence, without surveillance</p>
         <h1 id="page-title">Find the shape of your chat.</h1>
         <p class="hero-copy">Open an exported WhatsApp conversation and turn it into useful, human-readable statistics. Chat analysis runs here in your browser. Your conversation is never uploaded.</p>
         <ul class="privacy-list" aria-label="Privacy guarantees">
           <li>No accounts</li>
-          <li>No analytics</li>
           <li>Chat stays on your device</li>
+          <li>No trackers. We count page visits, never your chat.</li>
         </ul>
       </section>
 
@@ -83,6 +97,7 @@
         </div>
 
         <div class="stat-grid" id="stat-grid"></div>
+        <a class="keepsake-link" href="#keepsake"><strong>Make this a keepsake</strong><span class="offer-note">Two print designs, R79 once off</span><span class="unlocked-note">Unlocked: choose your design</span></a>
         <div class="free-exports" aria-label="Free exports">
           <p>Your data is yours. Export it free.</p>
           <button class="text-button" id="export-json" type="button">Analysis JSON</button>
@@ -115,6 +130,7 @@
             <div class="hour-list" id="hour-list"></div>
           </article>
         </div>
+        <a class="keepsake-link" href="#keepsake"><strong>Make this a keepsake</strong><span class="offer-note">Two print designs, R79 once off</span><span class="unlocked-note">Unlocked: choose your design</span></a>
       </section>
 
       <section class="keepsake" id="keepsake" aria-labelledby="keepsake-title">
@@ -123,6 +139,8 @@
             <h2 id="keepsake-title">Make something<br>worth keeping.</h2>
             <p>Give the shape of your conversation a place on paper. Two original designs turn your statistics into a personal, two-page keepsake.</p>
             <p class="pack-price">R79 <span>once off · both designs · personal use</span></p>
+          </div>
+          <div>
             <ul class="pack-features">
               <li>Correspondence and After hours print designs</li>
               <li>Your title, dedication, contributors and conversation rhythm</li>
@@ -131,9 +149,23 @@
             </ul>
             <p class="small-copy">The purchase is for the original report designs. Chat analysis and your data exports stay free. No chat messages appear in the keepsake.</p>
           </div>
-          <figure class="pack-preview" aria-label="Illustration of the keepsake concept using fictional sample statistics">
-            <div class="preview-paper"><span>Chatfold / Correspondence</span><strong>The everyday<br>between us.</strong><div class="preview-bubble">9<span>messages, one conversation.</span></div><div class="preview-reply">Two voices.<br>Three days.</div></div>
-            <figcaption>Design preview with fictional sample data</figcaption>
+        </div>
+        <div class="previews" role="group" aria-labelledby="previews-title">
+          <h3 id="previews-title">See both designs, both pages</h3>
+          <p class="small-copy">Preview with fictional sample data (Alex and Sam). Tap a page to view it full size.</p>
+          <figure class="preview-design">
+            <figcaption><strong>Correspondence</strong> Postal blue</figcaption>
+            <div class="preview-pages">
+              <a href="/static/previews/correspondence-1.webp" target="_blank" rel="noopener"><img src="/static/previews/correspondence-1.webp" width="794" height="1123" loading="lazy" decoding="async" alt="Correspondence design, page 1: title, dedication, dates and message total for the fictional sample chat."></a>
+              <a href="/static/previews/correspondence-2.webp" target="_blank" rel="noopener"><img src="/static/previews/correspondence-2.webp" width="794" height="1123" loading="lazy" decoding="async" alt="Correspondence design, page 2: totals, contributors, top words and hours of the day for the fictional sample chat."></a>
+            </div>
+          </figure>
+          <figure class="preview-design">
+            <figcaption><strong>After hours</strong> Soft violet</figcaption>
+            <div class="preview-pages">
+              <a href="/static/previews/after-hours-1.webp" target="_blank" rel="noopener"><img src="/static/previews/after-hours-1.webp" width="794" height="1123" loading="lazy" decoding="async" alt="After hours design, page 1: title, dedication, dates and message total for the fictional sample chat."></a>
+              <a href="/static/previews/after-hours-2.webp" target="_blank" rel="noopener"><img src="/static/previews/after-hours-2.webp" width="794" height="1123" loading="lazy" decoding="async" alt="After hours design, page 2: totals, contributors, top words and hours of the day for the fictional sample chat."></a>
+            </div>
           </figure>
         </div>
         <p id="purchase-message" class="purchase-message" role="status" aria-live="polite">Checking purchase availability…</p>
@@ -145,6 +177,7 @@
             <p class="small-copy">Paystack handles your email and payment details. Checkout opens in a new tab so your chat stays here. By purchasing you agree to the <a href="/terms.html">purchase terms</a>.</p>
             <button class="primary-button" id="purchase-button" type="submit" disabled>Get both designs for R79</button>
             <a id="checkout-link" target="_blank" rel="noopener noreferrer" hidden>Open secure checkout</a>
+            <p class="support-line">Questions? Email <a href="mailto:info@tinotech.co.za">info@tinotech.co.za</a> or <a href="https://tinotech.zohobookings.com/5018431000000047005/#/5018431000000047005" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
           </form>
           <form id="report-form" class="report-form">
             <h3>Personalise your keepsake</h3>
@@ -153,7 +186,7 @@
             <label for="report-dedication">A short dedication <span>(optional)</span></label>
             <textarea id="report-dedication" rows="2" maxlength="240" placeholder="For all the little things we say."></textarea>
             <label for="report-theme">Design</label>
-            <select id="report-theme"><option value="correspondence">Correspondence — postal blue</option><option value="after-hours">After hours — soft violet</option></select>
+            <select id="report-theme"><option value="correspondence">Correspondence: postal blue</option><option value="after-hours">After hours: soft violet</option></select>
             <button class="primary-button" id="report-button" type="submit" disabled>Download keepsake</button>
             <p class="small-copy">After purchase, analyse a chat above and download your design. Keep the downloaded file; it works offline.</p>
           </form>
@@ -182,10 +215,21 @@
     </main>
 
     <footer>
-      <p>Built by <a href="https://github.com/TinoMuzambi" rel="noreferrer">Tino Muzambi</a>. Not affiliated with WhatsApp or Meta.</p>
-      <nav aria-label="Footer"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Purchase terms</a></nav>
+      <div class="footer-seller">
+        <p>Made in Cape Town by tinotech. Not affiliated with WhatsApp or Meta.</p>
+        <p>Sold by tinotech (pty) ltd, registration 2012/053894/07, Cape Town</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="mailto:info@tinotech.co.za">info@tinotech.co.za</a>
+        <a href="https://tinotech.zohobookings.com/5018431000000047005/#/5018431000000047005" target="_blank" rel="noopener noreferrer">Book a call</a>
+        <a href="/privacy.html">Chatfold privacy</a>
+        <a href="/terms.html">Purchase terms</a>
+        <a href="https://www.tinotech.co.za/privacy">tinotech privacy</a>
+        <a href="https://www.tinotech.co.za/paia">PAIA</a>
+      </nav>
     </footer>
 
     <script type="module" src="/static/app.mjs"></script>
+    <script type="module" src="/static/visit.mjs"></script>
   </body>
 </html>

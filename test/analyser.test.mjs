@@ -15,6 +15,8 @@ describe("parseChat", () => {
     const messages = parseChat(BRACKETED_CHAT);
 
     assert.equal(messages.length, 4);
+    assert.equal(messages[3].media, 1);
+    assert.equal(messages[3].body, "");
     assert.equal(messages[2].sender, "Alex");
     assert.equal(messages[2].body, "Yes please.\nThis is a second line.");
   });
@@ -49,6 +51,7 @@ describe("analyseChat", () => {
 
     assert.deepEqual(result.summary, {
       messages: 3,
+      media: 1,
       words: 9,
       participants: 2,
       activeDays: 1,

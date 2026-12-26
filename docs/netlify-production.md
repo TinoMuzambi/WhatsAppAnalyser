@@ -1,6 +1,6 @@
 # Netlify production releases
 
-The customer release is published at <https://chatfold-tinotech.netlify.app>. The branded address `https://chatfold.tinotech.co.za` is bound to the Netlify site; DNS cutover is coordinated with Tinotech and must be checked separately. Existing Vercel receipt verification stays available at <https://whatsapp-analyser-gilt-omega.vercel.app/#restore-purchase>.
+The customer release is published at <https://chatfold-tinotech.netlify.app>. The branded address `https://chatfold.tinotech.co.za` is bound to the Netlify site; DNS cutover is coordinated with tinotech and must be checked separately. Existing Vercel receipt verification stays available at <https://whatsapp-analyser-gilt-omega.vercel.app/#restore-purchase>.
 
 ## Verified launch on 12 September 2026
 
@@ -18,7 +18,7 @@ Genuine Paystack TEST acceptance completed through the provider's ordinary docum
    gh workflow run netlify-production.yml --repo TinoMuzambi/WhatsAppAnalyser --ref master
    ```
 
-The workflow installs dependencies, validates the source, runs release authorization tests, performs a full combined `netlify deploy --context production` build, and checks the unpublished candidate. It verifies browser script/style origins and content types, canonical/social origin, private file denials, live-only status, unpaid delivery, origin checks and legacy receipt recovery. It then authenticates the product against the fixed Tinotech gateway using GET health, rechecks the current default-branch SHA, publishes that exact ready draft via `POST /sites/{site}/deploys/{deploy}/restore`, confirms its published ID, and repeats hosted checks on the default production origin. It creates no checkout or charge and has no automatic publication retry.
+The workflow installs dependencies (`npm ci`, for the visit counter's `@netlify/blobs`), validates the source, runs release authorization tests, performs a full combined `netlify deploy --context production` build, and checks the unpublished candidate. It verifies browser script/style origins and content types (tolerating only Netlify's free-plan `/.netlify/scripts/hud?variant=public`, which the site CSP blocks), canonical/social origin, private file denials, live-only status, unpaid delivery, origin checks and legacy receipt recovery. It then authenticates the product against the fixed tinotech gateway using GET health, rechecks the current default-branch SHA, publishes that exact ready draft via `POST /sites/{site}/deploys/{deploy}/restore`, confirms its published ID, and repeats hosted checks on the default production origin. It creates no checkout or charge and has no automatic publication retry.
 
 Repository Secrets contain only `NETLIFY_AUTH_TOKEN` for deployment and the existing product-scoped `TINOTECH_PAYMENTS_TOKEN` for gateway readiness. Merchant keys, unlock secrets and paid design contents stay in the hosting configuration/private backup. Release secrets are used only by the manually dispatched default-branch workflow, not pull-request CI.
 

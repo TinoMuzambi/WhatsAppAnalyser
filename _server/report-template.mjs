@@ -4,7 +4,7 @@ import { gunzipSync } from "node:zlib";
 const MAX_HTML_BYTES = 60000;
 const MAX_ENCODED_CHARS = 5000;
 
-// The original design is provisioned from Tinotech's private asset repository.
+// The original design is provisioned from tinotech's private asset repository.
 // This public MIT repository contains only the renderer and payment boundary.
 export function reportTemplate(env = process.env) {
   try {

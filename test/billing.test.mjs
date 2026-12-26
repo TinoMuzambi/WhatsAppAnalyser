@@ -19,7 +19,7 @@ describe("payment configuration",()=>{
     for(const bad of [{},{...env,CHATFOLD_UNLOCK_SECRET:"short"},{...env,CHATFOLD_APP_URL:"https://chatfold.test/evil"},{...env,CHATFOLD_APP_URL:"http://chatfold.test"},{...env,NODE_ENV:"production"}]) assert.throws(()=>config(bad));
     assert.equal(config({...env,NODE_ENV:"production",PAYSTACK_ALLOW_TEST_MODE:"true"}).mode,"test");
   });
-  it("supports the product-scoped Tinotech gateway without exposing a merchant key",async()=>{
+  it("supports the product-scoped tinotech gateway without exposing a merchant key",async()=>{
     const gateway = config({...env, PAYSTACK_SECRET_KEY: undefined, TINOTECH_PAYMENTS_URL: "https://www.tinotech.co.za/api/payments/paystack", TINOTECH_PAYMENTS_TOKEN: "g".repeat(48), PAYSTACK_MODE: "live"});
     assert.equal(gateway.mode,"live");let called;
     await provider("/transaction/verify/chatfold-"+"a".repeat(32),gateway,{fetcher:async(url,options)=>{called={url,options};return reply({ok:true});}});
