@@ -11,6 +11,9 @@ from urllib.parse import urljoin, urlparse
 CONFIG = {'site': 'e75ec399-552d-4f46-ae74-41d885179082', 'name': 'chatfold-tinotech', 'repo': 'TinoMuzambi/WhatsAppAnalyser', 'branch': 'master', 'brand': 'https://chatfold.tinotech.co.za', 'defaultOrigin': 'https://chatfold-tinotech.netlify.app', 'product': 'chatfold-keepsake-v1', 'healthPath': '/api/commerce?action=status', 'assetPrefix': '/static/', 'legacy': 'https://whatsapp-analyser-gilt-omega.vercel.app/#restore-purchase', 'recoveryText': 'Do not buy the pack again', 'privatePaths': ['/_server/report-template.mjs', '/.env', '/private-assets/chatfold/keepsake.html', '/.netlify/functions/commerce']}
 API = "https://api.netlify.com/api/v1"
 GATEWAY = "https://www.tinotech.co.za/api/payments/paystack/health"
+# Netlify adds this script to pages on its free plan. Our CSP already stops it
+# running; only this exact path and query is tolerated.
+PLATFORM_SCRIPT = ("/.netlify/scripts/hud", "variant=public")
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -86,7 +89,10 @@ def hosted_checks(base):
     for path in sorted(page.assets):
         url = urljoin(base, path)
         parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.netloc != urlparse(base).netloc or not parsed.path.startswith(CONFIG["assetPrefix"]):
+        same_origin = parsed.scheme == "https" and parsed.netloc == urlparse(base).netloc
+        if same_origin and (parsed.path, parsed.query) == PLATFORM_SCRIPT and not parsed.params and not parsed.fragment:
+            continue
+        if not same_origin or not parsed.path.startswith(CONFIG["assetPrefix"]):
             raise ValueError("Unexpected browser asset origin or path")
         headers, _ = check(parsed.path + ("?" + parsed.query if parsed.query else ""), 200)
         mime = headers.get_content_type()
