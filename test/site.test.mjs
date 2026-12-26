@@ -59,3 +59,19 @@ describe("public build", () => {
     for (const path of referred) assert.ok(files.has(path), path);
   });
 });
+
+describe("keepsake previews", () => {
+  it("shows both designs and both pages, sized, lazy and labelled as fictional", async () => {
+    const html = await read("index.html");
+    const images = [...html.matchAll(/<img src="\/static\/previews\/([a-z-]+-[12])\.webp"([^>]*)>/g)];
+    assert.deepEqual(images.map(([, name]) => name), ["correspondence-1", "correspondence-2", "after-hours-1", "after-hours-2"]);
+    for (const [, name, attributes] of images) {
+      assert.match(attributes, /width="794" height="1123" loading="lazy"/, name);
+      assert.match(attributes, /alt="[^"]{20,}"/, name);
+      const bytes = await readFile(`${root}static/previews/${name}.webp`);
+      assert.equal(bytes.subarray(8, 12).toString(), "WEBP", name);
+      assert.ok(bytes.length < 150 * 1024, `${name} is ${bytes.length} bytes`);
+    }
+    assert.ok(html.includes("Preview with fictional sample data"));
+  });
+});
