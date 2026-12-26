@@ -69,15 +69,8 @@ footer {
   text-decoration: none;
 }
 
-.wordmark span {
-  display: grid;
-  width: 2.25rem;
-  aspect-ratio: 1;
-  place-items: center;
-  color: var(--background);
-  background: var(--acid);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+.wordmark img {
+  display: block;
 }
 
 .masthead p {
