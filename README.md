@@ -8,9 +8,10 @@ Chat text, contributor names, titles and dedications stay in browser memory. Fre
 
 ## Develop and verify
 
-Use Node.js 22 or newer. There are no runtime dependencies.
+Use Node.js 22 or newer. The only runtime dependency is `@netlify/blobs`, used by the visit counter; run `npm ci` first.
 
 ```sh
+npm ci
 npm run dev
 npm run check
 ```
@@ -70,9 +71,19 @@ Gateway mode keeps the merchant key inside tinotech’s central payment runtime.
 
 Provider contracts: [transaction initialization and verification](https://paystack.com/docs/api/transaction/), [refund list](https://paystack.com/docs/api/refund/), [dispute list](https://paystack.com/docs/api/dispute/). The refund and dispute list filters use the numeric transaction ID, not the payment reference.
 
+## Visit counting
+
+`/api/hit` records one Netlify Blobs entry per page visit, and the commerce function records `checkout_started` and `unlocked` (a confirmed return from checkout; restores are not counted). Each entry holds only the day in `Africa/Johannesburg`, page, kind, source label and referring domain. No cookie, IP address, user agent, identifier or chat data is stored; [privacy](privacy.html) says the same, so change both together. Link to the site with `?utm_source=name` (lowercase letters, digits and hyphens, at most 32) to label a source.
+
+Print the daily table with a Netlify access token and the site ID in the environment:
+
+```sh
+NETLIFY_AUTH_TOKEN=... NETLIFY_SITE_ID=... node scripts/visits.mjs 30
+```
+
 ## Product boundary
 
-Counts describe the supplied export, not a relationship’s quality. Common iOS/Android formats are supported; missing or unusual export formats can affect results. No analytics, advertising SDK, AI service or third-party runtime dependency is used. Optional billing introduces essential payment cookies and requests containing payment details only; see [privacy](privacy.html).
+Attachment lines are counted separately from typed messages. Counts describe the supplied export, not a relationship’s quality. Common iOS/Android formats are supported; missing or unusual export formats can affect results. No tracker, advertising SDK or AI service is used. Optional billing introduces essential payment cookies and requests containing payment details only; see [privacy](privacy.html).
 
 The public application code remains MIT licensed. The separately held original paid designs have their own personal-use terms and are not included under this repository’s MIT grant.
 

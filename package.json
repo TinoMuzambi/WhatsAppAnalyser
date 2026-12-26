@@ -11,5 +11,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
   }
 }

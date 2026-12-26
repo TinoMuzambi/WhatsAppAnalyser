@@ -21,6 +21,7 @@ jobs:
           cache: npm
       - name: Validate the release source and publication guards
         run: |
+          npm ci --no-audit --no-fund
           npm run check
           python3 -m unittest discover -s .github/scripts -p 'test_netlify_release.py'
       - name: Build an unpublished candidate with Production configuration

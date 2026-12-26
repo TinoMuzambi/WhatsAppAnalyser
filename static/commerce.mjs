@@ -1,5 +1,6 @@
 import { renderReport, downloadText } from "./export.mjs";
 import { announceUnlock, watchUnlock } from "./unlock-sync.mjs";
+import { currentSource } from "./source.mjs";
 
 export function initCommerce(getAnalysis) {
   const message = document.querySelector("#purchase-message");
@@ -74,7 +75,7 @@ export function initCommerce(getAnalysis) {
     if (checkoutTab) { checkoutTab.opener = null; checkoutTab.document.title = "Opening secure checkout"; checkoutTab.document.body.textContent = "Opening Paystack checkout…"; }
     busy = true; buttons();
     try {
-      const result = await request("checkout", { email: document.querySelector("#purchase-email").value });
+      const result = await request("checkout", { email: document.querySelector("#purchase-email").value, source: currentSource() });
       const link = document.querySelector("#checkout-link"); link.href = result.url; link.hidden = false;
       if (checkoutTab) checkoutTab.location = result.url;
       say(`Checkout is ready in a new tab. Keep this receipt reference: ${result.reference}. Your chat remains in this tab.`);
