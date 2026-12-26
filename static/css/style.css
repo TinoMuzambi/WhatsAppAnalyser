@@ -630,3 +630,4 @@ footer{align-items:center;flex-wrap:wrap}.footer-seller p+p{margin-top:.35rem}
 footer nav{display:flex;flex-wrap:wrap;column-gap:1.25rem}footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}
 .support-line{font-size:.83rem;color:var(--muted);margin:1rem 0 0;line-height:1.9}.support-line a{color:var(--ink);white-space:nowrap}
 @media(max-width:560px){footer{align-items:flex-start}}
+.not-found .primary-button{text-decoration:none}

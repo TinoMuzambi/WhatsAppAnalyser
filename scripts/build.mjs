@@ -7,7 +7,7 @@ const out = process.env.CHATFOLD_BUILD_DIR ? resolve(process.env.CHATFOLD_BUILD_
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 // Explicit allowlist: never copy _server, api, env files, tests, source, or documentation.
-for (const name of ["index.html", "privacy.html", "terms.html", "static", "manifest.json",
+for (const name of ["index.html", "privacy.html", "terms.html", "404.html", "robots.txt", "sitemap.xml", "static", "manifest.json",
   "favicon.ico", "favicon.svg", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"]) {
   await access(`${root}${name}`);
   await cp(`${root}${name}`, `${out}/${name}`, { recursive: true });

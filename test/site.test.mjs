@@ -11,7 +11,7 @@ const pngSize = async (path) => {
   const bytes = await readFile(`${root}${path}`);
   return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 };
-const PAGES = ["index.html", "privacy.html", "terms.html"];
+const PAGES = ["index.html", "privacy.html", "terms.html", "404.html"];
 
 describe("brand assets", () => {
   it("ships the Chatfold icon set at the declared sizes", async () => {
@@ -60,7 +60,7 @@ describe("public build", () => {
       for (const [, module] of (await read(`static/${file}`)).matchAll(/from "\.\/([^"]+)"/g)) referred.add(`static/${module}`);
     }
     for (const icon of JSON.parse(await read("manifest.json")).icons) referred.add(icon.src.slice(1));
-    for (const path of referred) assert.ok(files.has(path), path);
+    for (const path of [...referred, ...PAGES, "robots.txt", "sitemap.xml"]) assert.ok(files.has(path), path);
   });
 });
 
@@ -106,5 +106,20 @@ describe("seller identity and help", () => {
       const block = html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
       assert.match(block, /Questions\? Email <a href="mailto:info@tinotech\.co\.za">info@tinotech\.co\.za<\/a> or <a [^>]+>book a call<\/a>\./, start);
     }
+  });
+});
+
+describe("not found page and search files", () => {
+  it("offers a way home and uses root-relative assets so it works at any depth", async () => {
+    const html = await read("404.html");
+    assert.match(html, /<a class="primary-button" href="\/">/);
+    for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) assert.match(path, /^(\/|https:\/\/|mailto:)/, path);
+    assert.doesNotMatch(html, /<style| style=|<script(?![^>]*\bsrc=)/);
+  });
+  it("points crawlers at a sitemap listing only indexable pages", async () => {
+    assert.match(await read("robots.txt"), /^Sitemap: https:\/\/chatfold\.tinotech\.co\.za\/sitemap\.xml$/m);
+    const listed = [...(await read("sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+    assert.deepEqual(listed, ["https://chatfold.tinotech.co.za/"]);
+    assert.doesNotMatch(await read("index.html"), /noindex/);
   });
 });
