@@ -79,3 +79,32 @@ describe("keepsake previews", () => {
     assert.ok(html.includes("Preview with fictional sample data"));
   });
 });
+
+describe("seller identity and help", () => {
+  const booking = "https://tinotech.zohobookings.com/5018431000000047005/#/5018431000000047005";
+  it("names the seller and gives contact, booking, privacy, PAIA and terms on every page", async () => {
+    for (const page of PAGES) {
+      const html = await read(page);
+      for (const text of [
+        "Made in Cape Town by tinotech", "Not affiliated with WhatsApp or Meta",
+        "Sold by tinotech (pty) ltd, registration 2012/053894/07, Cape Town", 'href="mailto:info@tinotech.co.za"',
+        'href="https://www.tinotech.co.za/privacy"', 'href="https://www.tinotech.co.za/paia"', 'href="/terms.html"',
+      ]) assert.ok(html.includes(text), `${page}: ${text}`);
+      const calls = [...html.matchAll(/<a href="(https:\/\/tinotech\.zohobookings\.com[^"]*)"([^>]*)>/g)];
+      assert.ok(calls.length, page);
+      for (const [, href, attributes] of calls) {
+        assert.equal(href, booking);
+        assert.equal(attributes, ' target="_blank" rel="noopener noreferrer"');
+      }
+      assert.doesNotMatch(html, /muzambi|github\.com|\bVAT\b/i, page);
+      assert.ok(!html.includes("T" + "inotech"), page);
+    }
+  });
+  it("offers support beside the buy form and on the success panel", async () => {
+    const html = await read("index.html");
+    for (const [start, end] of [['id="purchase-form"', "</form>"], ['id="success-panel"', "</section>"]]) {
+      const block = html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
+      assert.match(block, /Questions\? Email <a href="mailto:info@tinotech\.co\.za">info@tinotech\.co\.za<\/a> or <a [^>]+>book a call<\/a>\./, start);
+    }
+  });
+});

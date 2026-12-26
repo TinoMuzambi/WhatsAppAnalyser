@@ -1,6 +1,6 @@
 # Chatfold
 
-Private WhatsApp-export analysis, free data exports, and an optional original keepsake design pack sold through Tinotech’s Paystack merchant account.
+Private WhatsApp-export analysis, free data exports, and an optional original keepsake design pack sold through tinotech’s Paystack merchant account.
 
 Use [Chatfold at chatfold.tinotech.co.za](https://chatfold.tinotech.co.za). The company domain is live on Netlify with verified HTTPS. The Netlify provider address remains available for deployment checks, and the original Vercel address remains available for existing browser access and receipt recovery.
 
@@ -25,14 +25,14 @@ Server-only settings:
 
 | Variable | Purpose |
 | --- | --- |
-| `PAYSTACK_SECRET_KEY` | Direct Tinotech merchant key; production requires a live key, optional when gateway mode is configured |
+| `PAYSTACK_SECRET_KEY` | Direct tinotech merchant key; production requires a live key, optional when gateway mode is configured |
 | `TINOTECH_PAYMENTS_URL` | Optional central gateway: `https://www.tinotech.co.za/api/payments/paystack` |
 | `TINOTECH_PAYMENTS_TOKEN` | Server-only per-product gateway token of at least 32 characters |
 | `PAYSTACK_MODE` | Explicit `live` or `test` in gateway mode; live for customer deployment |
 | `CHATFOLD_UNLOCK_SECRET` | Unique random product secret of at least 32 characters |
 | `CHATFOLD_APP_URL` | Exact canonical HTTPS origin, `https://chatfold.tinotech.co.za` |
 | `CHATFOLD_ADDITIONAL_ORIGINS` | Optional JSON array of at most five explicitly trusted old origins; preserve `https://whatsapp-analyser-gilt-omega.vercel.app` for old browser access and receipt recovery |
-| `CHATFOLD_TEMPLATE_HTML` | Complete UTF-8 original template from the private Tinotech repository |
+| `CHATFOLD_TEMPLATE_HTML` | Complete UTF-8 original template from the private tinotech repository |
 | `CHATFOLD_TEMPLATE_GZIP_BASE64` | Optional lossless gzip/base64 version of the same private template for hosts with per-variable length limits; at most 5,000 characters, server-only secret |
 | `PAYSTACK_ALLOW_TEST_MODE` | Explicit staging override for test keys on a production-mode runtime; leave false for the customer site |
 | `CHATFOLD_REVOKED_REFERENCES` | Optional comma-separated manually suspended receipt references |
@@ -48,7 +48,7 @@ On Netlify, use `CHATFOLD_TEMPLATE_GZIP_BASE64` because its per-variable limit i
 1. The server creates a random `chatfold-<32 hex>` reference and fixes the price at 7,900 ZAR cents. The client can only provide a receipt email.
 2. It signs product, reference, canonical email, amount, currency and test/live mode in Paystack order metadata. A signed, HttpOnly pending cookie binds the browser callback.
 3. Checkout opens in a separate tab, preserving the original tab’s private chat memory. Its callback uses the request's explicitly allowed Origin so the host-only pending cookie remains on the browser's starting host. Card details are entered only on Paystack. The gateway must allow every configured callback origin. Canonical metadata does not redirect old checkout or recovery pages; the durable unlock secret must not change during a domain move.
-4. Confirmation verifies the Paystack result, exact signed historical amount, reference, email, ZAR, product and mode. A receipt for another Tinotech product cannot unlock the pack.
+4. Confirmation verifies the Paystack result, exact signed historical amount, reference, email, ZAR, product and mode. A receipt for another tinotech product cannot unlock the pack.
 5. The server checks transaction-filtered refund and dispute lists. Any nonfailed refund or dispute suspends downloads; provider failure or malformed responses fail closed.
 6. A signed HttpOnly access cookie remembers the purchase for 90 days. Template retrieval repeats provider verification. Receipt reference plus email restores access on another browser. No merchant webhook or shared-account webhook configuration is changed.
 7. Only the blank paid template returns to the browser. Escaped personal values fill it locally. No chat body, name, title, dedication or statistics are accepted by the payment endpoint.
@@ -66,7 +66,7 @@ Check signed transaction metadata in the Paystack dashboard for support and reve
 - Check no private template is accessible at a static path and API responses use no-store.
 - Confirm support email in the purchase terms is monitored. Check receipt amounts in ZAR.
 
-Gateway mode keeps the merchant key inside Tinotech’s central payment runtime. Product-specific bearer tokens scope requests to this product; direct key mode remains available for isolated staging. Both modes run the same signed receipt checks.
+Gateway mode keeps the merchant key inside tinotech’s central payment runtime. Product-specific bearer tokens scope requests to this product; direct key mode remains available for isolated staging. Both modes run the same signed receipt checks.
 
 Provider contracts: [transaction initialization and verification](https://paystack.com/docs/api/transaction/), [refund list](https://paystack.com/docs/api/refund/), [dispute list](https://paystack.com/docs/api/dispute/). The refund and dispute list filters use the numeric transaction ID, not the payment reference.
 

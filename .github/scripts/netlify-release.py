@@ -18,7 +18,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def response(method, url, token=None, body=None, origin=None):
-    headers = {"Content-Type": "application/json", "User-Agent": "TinotechProductRelease/1.0"}
+    headers = {"Content-Type": "application/json", "User-Agent": "tinotech-product-release/1.0"}
     if token:
         headers["Authorization"] = "Bearer " + token
     if origin:
