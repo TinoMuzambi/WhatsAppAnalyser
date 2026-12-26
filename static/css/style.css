@@ -336,7 +336,7 @@ a:focus-visible {
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border: 1px solid var(--line);
   border-right: 0;
 }
@@ -565,11 +565,7 @@ footer p {
 
 @media (max-width: 820px) {
   .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .stat-card:last-child {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .detail-grid,
@@ -608,12 +604,9 @@ footer p {
   }
 
   .stat-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .stat-card:last-child {
-    grid-column: auto;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -50,6 +50,7 @@ function renderStats(summary) {
   const stats = [
     ["Messages", formatNumber(summary.messages)],
     ["Words", formatNumber(summary.words)],
+    ["Attachments", formatNumber(summary.media)],
     ["People", formatNumber(summary.participants)],
     ["Active days", formatNumber(summary.activeDays)],
     ["Words / message", formatNumber(summary.averageWords, 1)],
