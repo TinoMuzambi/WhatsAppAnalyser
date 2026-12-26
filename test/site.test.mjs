@@ -55,6 +55,10 @@ describe("public build", () => {
     for (const page of PAGES) {
       for (const [, path] of (await read(page)).matchAll(/(?:href|src)="\/([^"#?]+)/g)) referred.add(path);
     }
+    for (const file of await readdir(`${root}static`)) {
+      if (!file.endsWith(".mjs")) continue;
+      for (const [, module] of (await read(`static/${file}`)).matchAll(/from "\.\/([^"]+)"/g)) referred.add(`static/${module}`);
+    }
     for (const icon of JSON.parse(await read("manifest.json")).icons) referred.add(icon.src.slice(1));
     for (const path of referred) assert.ok(files.has(path), path);
   });
