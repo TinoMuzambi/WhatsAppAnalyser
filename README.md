@@ -1,5 +1,7 @@
 # Chatfold
 
+Devbox migration and recovery: [deploy/README.md](deploy/README.md).
+
 Private WhatsApp-export analysis, free data exports, and an optional original keepsake design pack sold through tinotech’s Paystack merchant account.
 
 Use [Chatfold at chatfold.tinotech.co.za](https://chatfold.tinotech.co.za). The company domain is live on Netlify with verified HTTPS. The Netlify provider address remains available for deployment checks, and the original Vercel address remains available for existing browser access and receipt recovery.
