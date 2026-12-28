@@ -1,0 +1,34 @@
+name: tinotech-chatfold
+services:
+  web:
+    image: ${CHATFOLD_IMAGE:?Set the reviewed immutable image}
+    container_name: tinotech-chatfold-web
+    pull_policy: never
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file: /home/dev/.local/share/homelab/tinotech-chatfold/production/app.env
+    ports:
+      - 192.168.10.207:4219:4219
+    volumes:
+      - type: bind
+        source: /home/dev/.local/share/homelab/tinotech-chatfold/data/visits
+        target: /data/visits
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    cpus: 0.5
+    pids_limit: 96
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4219/api/health').then(r=>r.json()).then(x=>process.exit(x.ok&&x.paymentMode==='live'?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
