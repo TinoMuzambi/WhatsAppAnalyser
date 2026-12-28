@@ -6,6 +6,8 @@ COPY . .
 RUN npm run build
 
 FROM node:22-alpine
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production PORT=4219 CHATFOLD_VISITS_DIR=/data/visits
 WORKDIR /app
 COPY --from=build --chown=node:node /app/dist ./dist
